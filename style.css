@@ -139,6 +139,20 @@ figure { margin: 0; }
 }
 .text-link:hover { border-color: var(--accent); color: var(--accent); }
 
+/* Showcase: current school project, right after the hero */
+.showcase { border-bottom: var(--border); overflow: hidden; }
+.showcase-inner { position: relative; padding-top: 64px; padding-bottom: 40px; }
+.showcase-text { position: absolute; z-index: 1; top: 64px; left: 32px; max-width: 400px; }
+.showcase-text h2 { font-size: clamp(36px, 4vw, 56px); letter-spacing: -0.04em; line-height: .95; margin: 14px 0 16px; }
+.showcase-text p:last-child { color: var(--muted); font-size: 17px; line-height: 1.55; }
+.showcase-figure { margin: 0; }
+.showcase-figure img { display: block; width: 100%; margin-left: auto; max-width: 1100px; mix-blend-mode: multiply; }
+.showcase-figure figcaption { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); text-align: right; margin-top: 8px; }
+@media (max-width: 960px) {
+  .showcase-text { position: static; max-width: 34em; margin-bottom: 8px; }
+  .showcase-inner { padding-top: 48px; padding-bottom: 32px; }
+}
+
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: var(--border); }
 .hero::before {
