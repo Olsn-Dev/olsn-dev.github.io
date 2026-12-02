@@ -49,6 +49,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+/* Clash Display has a narrow space; with tight tracking words run together */
+h1, h2, h3, .mega, .spec-value, .choice strong { word-spacing: 0.16em; }
 h4 { margin: 0; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 p { margin: 0; }
 figure { margin: 0; }
