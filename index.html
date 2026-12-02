@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexander Olsen · Maskinteknik</title>
+  <meta name="description" content="Alexander Olsen – maskinteknikstudent vid Uppsala universitet. Konstruktör av hjulspindlar i Uppsala Formula Student, bygger egen golf-launch monitor och mjukvara för simuleringsflöden.">
+  <meta property="og:title" content="Alexander Olsen · Maskinteknik">
+  <meta property="og:description" content="Maskinteknikstudent vid Uppsala universitet. Från CAD-modell till verklig produkt.">
+  <meta property="og:image" content="https://olsn-dev.github.io/assets/upright.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-family='monospace' font-size='16' fill='%23fff' text-anchor='middle'>AO</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">alexander<span>.olsen</span></a>
+    <nav>
+      <a href="#projekt">Projekt</a>
+      <a href="#erfarenhet">Erfarenhet</a>
+      <a href="#kompetenser">Kompetenser</a>
+      <a href="#kontakt" class="nav-cta">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Maskiningenjörsstudent · Uppsala</p>
+      <h1>Alexander Olsen</h1>
+      <p class="lead">
+        Jag gillar att ta en idé från CAD-modell till verklig produkt.
+        Just nu konstruerar jag hjulspindlar till Uppsala Formula Students
+        elbil för 2027 och bygger en egen radarbaserad launch monitor för golf.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:alexanderolseb@gmail.com">Mejla mig</a>
+        <a class="btn" href="https://www.linkedin.com/in/alexander-olsen1" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Olsn-Dev" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Utbildning</span>Högskoleingenjör, Maskinteknik – Uppsala universitet</li>
+        <li><span>Fokus</span>Konstruktion, CNC-bearbetning, FEA</li>
+        <li><span>Öppen för</span>Sommarjobb, praktik och projekt</li>
+      </ul>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/upright.jpg" alt="Rendering av främre hjulspindel V1, fräst i aluminium 7075" width="1600" height="900">
+      <figcaption><span class="mono">UFS27 · Front upright V1</span> Al 7075, konstruerad för CNC-fräsning</figcaption>
+      <img class="avatar" src="assets/photo.jpg" alt="Porträtt av Alexander Olsen" width="268" height="268">
+    </figure>
+  </section>
+
+  <!-- PROJEKT -->
+  <section id="projekt" class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">01 — Projekt</p>
+      <h2>Vad jag bygger</h2>
+    </div>
+
+    <article class="project featured">
+      <div class="project-media">
+        <img src="assets/upright.jpg" alt="Hjulspindel för Formula Student" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="tags"><span>Formula Student</span><span>Konstruktion</span><span class="status live">Pågår</span></div>
+        <h3>Hjulspindlar, fälgar &amp; däck – UFS27</h3>
+        <p>
+          I Uppsala Formula Student ansvarar jag för främre och bakre hjulspindlar, fälgar och däck,
+          och för hur de kopplar ihop med fjädring, styrning och bromsar på lagets elbil för 2027.
+        </p>
+        <ul class="bullets">
+          <li>Tog fram lastfall och dimensionerade lagren – visade att statisk säkerhetsfaktor ≥ 1,5 kräver minst 60,6/56,6 mm lageravstånd fram/bak.</li>
+          <li>Valde däck (Hoosier R35B 18.0×6.0-10) och jämförde fälgleverantörer.</li>
+          <li>Rekommenderade 7075-T73 framför T6 för bättre motstånd mot spänningskorrosion.</li>
+          <li>Reviderade konceptrapporten efter granskning med 17 kommentarer, mot FS Rules 2027.</li>
+        </ul>
+        <a class="link" href="https://github.com/Olsn-Dev/formula-student-portfolio" target="_blank" rel="noopener">Läs hela dokumentationen →</a>
+      </div>
+    </article>
+
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-media">
+          <img src="assets/openscope.png" alt="Konceptbild av OpenScope launch monitor på golfbanan" loading="lazy">
+          <span class="badge">Konceptbild</span>
+        </div>
+        <div class="project-body">
+          <div class="tags"><span>Hårdvara</span><span>ESP32</span><span>3D-print</span></div>
+          <h3>OpenScope – egen launch monitor för golf</h3>
+          <p>
+            En batteridriven launch monitor byggd kring en 24 GHz Doppler-radar och en ESP32.
+            Mäter boll- och klubbhastighet med FFT-analys och modellerar carry och totallängd.
+            Jag konstruerade det 3D-printade höljet och skrev mjukvaran, som är öppen källkod.
+          </p>
+          <a class="link" href="https://github.com/Olsn-Dev/OpenScope" target="_blank" rel="noopener">Se projektet på GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media">
+          <img src="assets/simq.jpg" alt="Skärmbild av SimQ med kön till vänster och en förfrågan öppen till höger" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="tags"><span>Mjukvara</span><span>Rust</span><span class="status live">I bruk</span></div>
+          <h3>SimQ – kö för simuleringsförfrågningar</h3>
+          <p>
+            Ett verktyg jag byggde åt Formula Student-laget för att hålla koll på vilka simuleringar
+            som behövs, vem som gör dem och var underlag och resultat finns. Skrivbordsapp för
+            Windows, macOS och Linux plus webbversion, utan egen server.
+          </p>
+          <a class="link" href="https://github.com/Olsn-Dev/simq" target="_blank" rel="noopener">Se projektet på GitHub →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ERFARENHET + UTBILDNING -->
+  <section id="erfarenhet" class="section wrap two-col">
+    <div>
+      <div class="section-head">
+        <p class="eyebrow">02 — Erfarenhet</p>
+        <h2>Jobb &amp; ansvar</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">Okt 2026 –</span>
+          <h4>Konstruktör, Uppsala Formula Student</h4>
+          <p>Hjulspindlar, fälgar och däck för UFS27. Samordnar gränssnitt mot fjädrings- och bromsgrupperna.</p>
+        </li>
+        <li>
+          <span class="when">Nuvarande</span>
+          <h4>Bangolf, deltid</h4>
+          <p>Ansvar för öppning, stängning och att banan fungerar. Dag- och kvällspass vid sidan av studierna.</p>
+        </li>
+        <li>
+          <span class="when">2023 – 2024</span>
+          <h4>ICA Maxi Bålsta</h4>
+          <p>Varuhantering och kundservice i team under tidspress.</p>
+        </li>
+        <li>
+          <span class="when">2022</span>
+          <h4>ATV &amp; Mopedcenter AB</h4>
+          <p>Arbete i verkstad och butik, rådgivning om fordon och tillbehör.</p>
+        </li>
+        <li>
+          <span class="when">2020 – 2022</span>
+          <h4>Egen dekalverksamhet</h4>
+          <p>Designade dekaler och drev verksamheten själv – kundkontakt, tid och kvalitet.</p>
+        </li>
+        <li>
+          <span class="when">Tidigare</span>
+          <h4>Ledare på segelläger</h4>
+          <p>Ledarerfarenhet med ansvar för grupper av deltagare.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <p class="eyebrow">03 — Utbildning</p>
+        <h2>Studier</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">Sep 2025 – pågående</span>
+          <h4>Uppsala universitet</h4>
+          <p>Högskoleingenjörsprogrammet i maskinteknik.</p>
+        </li>
+        <li>
+          <span class="when">Sep – Dec 2024</span>
+          <h4>Skellefteå yrkeshögskola</h4>
+          <p>Produktionsteknik, automatiserad tillverkning.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KOMPETENSER -->
+  <section id="kompetenser" class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">04 — Kompetenser</p>
+      <h2>Verktyg jag använder</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h4>CAD</h4>
+        <ul><li>SolidWorks</li><li>Autodesk Inventor</li><li>Fusion 360</li><li>Onshape</li></ul>
+      </div>
+      <div class="skill">
+        <h4>CAM &amp; tillverkning</h4>
+        <ul><li>Fusion CAM</li><li>CNC-bearbetning</li><li>Manuell fräsning &amp; svarvning</li><li>3D-printing</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Simulering &amp; analys</h4>
+        <ul><li>Ansys (student)</li><li>SimScale</li><li>Lastfall &amp; lagerdimensionering</li><li>Excel</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Programmering</h4>
+        <ul><li>Python</li><li>Rust</li><li>C++ / ESP32</li><li>Git &amp; GitHub</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Dokumentation</h4>
+        <ul><li>LaTeX</li><li>Tekniska rapporter</li><li>Markdown</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Språk</h4>
+        <ul><li>Svenska</li><li>Engelska</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="section wrap">
+    <div class="contact">
+      <div>
+        <p class="eyebrow light">05 — Kontakt</p>
+        <h2>Hör av dig</h2>
+        <p>Jag är intresserad av sommarjobb, praktik och projekt inom konstruktion och tillverkning. Det snabbaste sättet att nå mig är mejl.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span>E-post</span><a href="mailto:alexanderolseb@gmail.com">alexanderolseb@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/alexander-olsen1" target="_blank" rel="noopener">alexander-olsen1</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Olsn-Dev" target="_blank" rel="noopener">Olsn-Dev</a></li>
+        <li><span>Ort</span>Uppsala</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year">2026</span> Alexander Olsen</span>
+  <a href="#top">Till toppen ↑</a>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
