@@ -222,6 +222,8 @@ figure { margin: 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.fs-solo { grid-template-columns: 1fr; }
+.fs-solo .fs-text > p:not(.tags) { max-width: 44em; }
 .fs-text h3, .row-text h3 { font-size: 27px; margin-bottom: 14px; }
 .fs-text > p:not(.tags), .row-text > p:not(.tags) { color: var(--muted); max-width: 36em; }
 .row-text > p + p { margin-top: 12px; }
