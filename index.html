@@ -11,11 +11,13 @@
   <meta property="og:type" content="website">
   <link rel="alternate" hreflang="sv" href="https://olsn-dev.github.io/">
   <link rel="alternate" hreflang="en" href="https://olsn-dev.github.io/en/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c8102e'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
-  <link rel="preload" as="image" href="assets/upright.webp" type="image/webp">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff6b50'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#050505">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,22 +37,21 @@
 
 <main id="top">
 
-  <section class="hero wrap">
-    <div class="hero-text">
-      <h1>Alexander Olsen</h1>
-      <p class="lead">Högskoleingenjörsstudent i maskinteknik vid Uppsala universitet. Söker sommarjobb 2027, praktik eller deltid inom konstruktion.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="cv-alexander-olsen.pdf" download>Ladda ner CV</a>
-        <a class="btn" href="mailto:alexanderolseb@gmail.com">Mejla mig</a>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Maskinteknik · Uppsala universitet</p>
+      <h1 class="mega">Alexander<br><span>Olsen.</span></h1>
+      <div class="hero-bottom">
+        <div class="hero-intro">
+          <img class="avatar" src="assets/photo.webp" alt="Porträtt av Alexander Olsen" width="268" height="268">
+          <p class="lead">Högskoleingenjörsstudent i maskinteknik. <strong>Söker sommarjobb 2027, praktik eller deltid inom konstruktion.</strong></p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="cv-alexander-olsen.pdf" download>Ladda ner CV</a>
+          <a class="text-link" href="mailto:alexanderolseb@gmail.com">alexanderolseb@gmail.com</a>
+        </div>
       </div>
     </div>
-    <figure class="hero-figure">
-      <div class="hero-img">
-        <img src="assets/upright.webp" alt="Rendering av främre hjulspindel i aluminium 7075" width="1600" height="900" fetchpriority="high">
-        <img class="avatar" src="assets/photo.webp" alt="Porträtt av Alexander Olsen" width="268" height="268">
-      </div>
-      <figcaption>Första utkastet av en främre hjulspindel, konstruerad för CNC-fräsning.</figcaption>
-    </figure>
   </section>
 
   <section id="utbildning" class="section wrap">
@@ -124,7 +125,8 @@
   <section id="projekt" class="section wrap">
     <h2 class="section-title">Projekt vid sidan av studierna</h2>
 
-    <article class="fs fs-solo reveal">
+    <article class="fs reveal">
+      <a class="fs-media" href="projekt/hjulspindel/" tabindex="-1" aria-hidden="true"><img src="assets/upright.webp" alt="" width="1600" height="900" loading="lazy"></a>
       <div class="fs-text">
         <p class="tags"><span>Formula Student</span><span>Konstruktion</span></p>
         <h3>Hjulspindlar, fälgar och däck för UFS27</h3>
@@ -224,18 +226,15 @@
     </div>
   </section>
 
-  <section id="kontakt" class="section wrap">
-    <div class="contact reveal">
-      <div class="contact-text">
-        <h2>Hör av dig</h2>
-        <p>Jag söker sommarjobb 2027, praktik och deltid inom konstruktion, gärna inom fordonsindustrin eller på ett konsultbolag.</p>
-        <a class="btn primary" href="cv-alexander-olsen.pdf" download>Ladda ner CV</a>
+  <section id="kontakt" class="impact wrap reveal">
+    <h2 class="mega">Hör av<br><span>dig.</span></h2>
+    <div class="impact-row">
+      <p>Jag söker sommarjobb 2027, praktik och deltid inom konstruktion, gärna inom fordonsindustrin eller på ett konsultbolag.</p>
+      <div class="impact-links">
+        <a class="pill primary" href="mailto:alexanderolseb@gmail.com">Mejla mig</a>
+        <a class="pill" href="https://www.linkedin.com/in/alexander-olsen1" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="https://github.com/Olsn-Dev" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <dl class="contact-list">
-        <div><dt>E-post</dt><dd><a href="mailto:alexanderolseb@gmail.com">alexanderolseb@gmail.com</a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alexander-olsen1" target="_blank" rel="noopener">alexander-olsen1</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/Olsn-Dev" target="_blank" rel="noopener">Olsn-Dev</a></dd></div>
-      </dl>
     </div>
   </section>
 
