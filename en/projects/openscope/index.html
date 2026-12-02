@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenScope · Alexander Olsen</title>
+  <meta name="description" content="OpenScope is a home-built golf launch monitor with a 24 GHz Doppler radar and an ESP32, built by Alexander Olsen.">
+  <meta property="og:title" content="OpenScope · Alexander Olsen">
+  <meta property="og:image" content="https://olsn-dev.github.io/assets/openscope-display.png">
+  <link rel="alternate" hreflang="sv" href="https://olsn-dev.github.io/projekt/openscope/">
+  <link rel="alternate" hreflang="en" href="https://olsn-dev.github.io/en/projects/openscope/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c8102e'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../../">Alexander Olsen</a>
+    <nav aria-label="Main menu">
+      <a class="hide-sm" href="../../#projekt">Projects</a>
+      <a href="../../../cv-alexander-olsen.pdf" download>CV</a>
+      <a class="lang" href="../../../projekt/openscope/" hreflang="sv" lang="sv" aria-label="Läs på svenska">SV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero wrap">
+    <a class="back" href="../../#projekt">← All projects</a>
+    <h1>OpenScope, a home-built golf launch monitor</h1>
+    <p class="lead">A battery-powered unit that measures ball and club speed with a 24 GHz Doppler radar and an ESP32. A spare-time project, open source.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Everything: electronics, software and housing</dd></div>
+      <div><dt>Period</dt><dd>2026 - present</dd></div>
+      <div><dt>Tools</dt><dd>C++ (PlatformIO), KiCad, 3D printing</dd></div>
+      <div><dt>Status</dt><dd><span class="status-tag">Version 0.7</span></dd></div>
+    </dl>
+  </section>
+
+  <figure class="case-image dark wrap">
+    <img src="../../../assets/openscope-display.png" alt="The OpenScope display in three modes: ready, result and calibration with an FFT spectrum" width="1512" height="384">
+    <figcaption>The display's three modes: ready, result and calibration. Calibration mode shows the radar spectrum live.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="case-block">
+      <h2>Problem</h2>
+      <p>Commercial launch monitors are expensive. I wanted to see how far a single cheap radar module and a microcontroller can go, and to learn signal processing and electronics hands-on.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Requirements I set</h2>
+      <ul class="points">
+        <li>Battery-powered and standalone, no phone needed.</li>
+        <li>Shows the result right away on its own screen.</li>
+        <li>Built from cheap off-the-shelf parts.</li>
+        <li>Honest about what is measured and what is calculated.</li>
+      </ul>
+    </section>
+
+    <section class="case-block">
+      <h2>My responsibility</h2>
+      <p>It is my own project, so I do everything: choosing components, wiring the electronics, writing the software and designing the 3D-printed housing.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>How it works</h2>
+      <p>The radar sends out a continuous signal. When the club and ball move, the frequency of the echo shifts. The ESP32 samples the signal and runs an FFT, and the spectrum shows two peaks: the club before impact and the ball after.</p>
+      <table class="measure">
+        <thead><tr><th>Value</th><th>How it is obtained</th></tr></thead>
+        <tbody>
+          <tr><td>Ball speed</td><td>Measured</td></tr>
+          <tr><td>Club speed</td><td>Measured</td></tr>
+          <tr><td>Smash factor</td><td>Measured, the ratio of the two</td></tr>
+          <tr><td>Carry and total distance</td><td>Modelled per club</td></tr>
+          <tr><td>Launch angle and spin</td><td>Not possible with one sensor</td></tr>
+        </tbody>
+      </table>
+      <p>Being clear about the limits was a deliberate choice. A number that looks precise but is a guess is worse than no number.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>So far</h2>
+      <ol class="steps">
+        <li><span class="when">Ongoing</span><p>Electronics and software at version 0.7, with a calibration mode that shows the spectrum live.</p></li>
+        <li><span class="when">Done</span><p>Front and back shells of the housing drawn, now at version 2.</p></li>
+        <li><span class="when">Done</span><p>The interface moved from a touchscreen to three physical buttons.</p></li>
+        <li><span class="when">Next</span><p>Physical prototype, battery optimisation and testing against a commercial monitor.</p></li>
+      </ol>
+    </section>
+
+    <div class="case-end">
+      <a class="btn primary" href="https://github.com/Olsn-Dev/OpenScope" target="_blank" rel="noopener">Code on GitHub</a>
+      <a class="btn" href="mailto:alexanderolseb@gmail.com">Email me</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <a href="../../">Back to the start page</a>
+  <a href="../../../projekt/openscope/" hreflang="sv" lang="sv">På svenska</a>
+</footer>
+</body>
+</html>

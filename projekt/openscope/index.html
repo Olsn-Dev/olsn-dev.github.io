@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenScope · Alexander Olsen</title>
+  <meta name="description" content="OpenScope är en egenbyggd launch monitor för golf med 24 GHz Doppler-radar och ESP32, byggd av Alexander Olsen.">
+  <meta property="og:title" content="OpenScope · Alexander Olsen">
+  <meta property="og:image" content="https://olsn-dev.github.io/assets/openscope-display.png">
+  <link rel="alternate" hreflang="sv" href="https://olsn-dev.github.io/projekt/openscope/">
+  <link rel="alternate" hreflang="en" href="https://olsn-dev.github.io/en/projects/openscope/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c8102e'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../../">Alexander Olsen</a>
+    <nav aria-label="Huvudmeny">
+      <a class="hide-sm" href="../../#projekt">Projekt</a>
+      <a href="../../cv-alexander-olsen.pdf" download>CV</a>
+      <a class="lang" href="../../en/projects/openscope/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero wrap">
+    <a class="back" href="../../#projekt">← Alla projekt</a>
+    <h1>OpenScope, en egen launch monitor för golf</h1>
+    <p class="lead">En batteridriven mätare som mäter boll- och klubbhastighet med en 24 GHz Doppler-radar och en ESP32. Ett fritidsprojekt med öppen källkod.</p>
+    <dl class="meta">
+      <div><dt>Roll</dt><dd>Allt: elektronik, mjukvara och hölje</dd></div>
+      <div><dt>Period</dt><dd>2026 - pågående</dd></div>
+      <div><dt>Verktyg</dt><dd>C++ (PlatformIO), KiCad, 3D-printing</dd></div>
+      <div><dt>Status</dt><dd><span class="status-tag">Version 0.7</span></dd></div>
+    </dl>
+  </section>
+
+  <figure class="case-image dark wrap">
+    <img src="../../assets/openscope-display.png" alt="OpenScopes display i tre lägen: redo, resultat och kalibrering med FFT-spektrum" width="1512" height="384">
+    <figcaption>Displayens tre lägen: redo, resultat och kalibrering. Kalibreringsläget visar radarsignalens spektrum live.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="case-block">
+      <h2>Problem</h2>
+      <p>Kommersiella launch monitors är dyra. Jag ville se hur långt man kan komma med en enda billig radarmodul och en mikrokontroller, och samtidigt lära mig signalbehandling och elektronik på riktigt.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Krav jag satte</h2>
+      <ul class="points">
+        <li>Batteridriven och fristående, ingen telefon behövs.</li>
+        <li>Visar resultatet direkt på en egen skärm.</li>
+        <li>Byggd av billiga standardkomponenter.</li>
+        <li>Ärlig om vad som faktiskt mäts och vad som räknas fram.</li>
+      </ul>
+    </section>
+
+    <section class="case-block">
+      <h2>Mitt ansvar</h2>
+      <p>Det är mitt eget projekt, så jag gör allt: väljer komponenter, kopplar elektroniken, skriver mjukvaran och konstruerar det 3D-printade höljet.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Hur det fungerar</h2>
+      <p>Radarn skickar ut en kontinuerlig signal. När klubban och bollen rör sig ändras frekvensen på ekot. ESP32:n samplar signalen och gör en FFT, och i spektrumet syns två toppar: klubban före träffen och bollen efter.</p>
+      <table class="measure">
+        <thead><tr><th>Värde</th><th>Hur det tas fram</th></tr></thead>
+        <tbody>
+          <tr><td>Bollhastighet</td><td>Mäts</td></tr>
+          <tr><td>Klubbhastighet</td><td>Mäts</td></tr>
+          <tr><td>Smash factor</td><td>Mäts, kvoten mellan de två</td></tr>
+          <tr><td>Carry och total längd</td><td>Modelleras per klubba</td></tr>
+          <tr><td>Utgångsvinkel och spinn</td><td>Går inte med en sensor</td></tr>
+        </tbody>
+      </table>
+      <p>Att vara tydlig med gränserna var ett medvetet val. En siffra som ser exakt ut men är gissad är sämre än ingen siffra.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Så här långt</h2>
+      <ol class="steps">
+        <li><span class="when">Pågår</span><p>Elektronik och mjukvara i version 0.7, med ett kalibreringsläge som visar spektrumet live.</p></li>
+        <li><span class="when">Klart</span><p>Höljets fram- och bakskal ritade, nu i version 2.</p></li>
+        <li><span class="when">Klart</span><p>Gränssnittet gick från pekskärm till tre fysiska knappar.</p></li>
+        <li><span class="when">Nästa</span><p>Fysisk prototyp, batterioptimering och tester mot en kommersiell mätare.</p></li>
+      </ol>
+    </section>
+
+    <div class="case-end">
+      <a class="btn primary" href="https://github.com/Olsn-Dev/OpenScope" target="_blank" rel="noopener">Koden på GitHub</a>
+      <a class="btn" href="mailto:alexanderolseb@gmail.com">Mejla mig</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <a href="../../">Tillbaka till startsidan</a>
+  <a href="../../en/projects/openscope/" hreflang="en" lang="en">In English</a>
+</footer>
+</body>
+</html>
