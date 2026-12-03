@@ -352,7 +352,7 @@ body::after {
 .fs-text > p:not(.tags), .mini-text > p:not(.tags) { color: var(--muted); }
 .fs-text .link, .mini-text .link { align-self: flex-start; }
 
-.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
 .mini {
   display: flex; flex-direction: column;
   background: var(--surface);
@@ -372,6 +372,8 @@ body::after {
 .mini .mini-media { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 28px; }
 .mini .mini-media img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
 .mini .media-logo img { width: 120px; height: 120px; }
+.mini .media-mark { position: relative; }
+.mini .media-mark img { position: absolute; inset: 0; margin: auto; width: 100%; height: 74%; object-fit: contain; }
 .mini-text > .mini-status { line-height: 1.6; padding-bottom: 3px; }
 .mini-text { padding: 36px 40px 40px; display: flex; flex-direction: column; flex: 1; }
 .mini-text .link { margin-top: auto; }
