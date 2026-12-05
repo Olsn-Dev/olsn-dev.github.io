@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniVault · Alexander Olsen</title>
+  <meta name="description" content="MiniVault är en gratis app med öppen källkod som ger SolidWorks-team utcheckning, versionshistorik och revisioner med GitHub som lagring.">
+  <meta property="og:title" content="MiniVault · Alexander Olsen">
+  <meta property="og:image" content="https://olsn-dev.github.io/assets/upright.jpg">
+  <link rel="alternate" hreflang="sv" href="https://olsn-dev.github.io/projekt/minivault/">
+  <link rel="alternate" hreflang="en" href="https://olsn-dev.github.io/en/projects/minivault/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23db4a2b'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#e4e2dd">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../../" aria-label="Alexander Olsen, till startsidan">Alexander<span>Olsen.</span></a>
+    <nav aria-label="Huvudmeny">
+      <a class="hide-sm" href="../../#projekt">Projekt</a>
+      <a href="../../cv-alexander-olsen.pdf" download>CV</a>
+      <a class="lang" href="../../en/projects/minivault/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero wrap">
+    <a class="back" href="../../#projekt">← Alla projekt</a>
+    <h1>MiniVault, PDM för SolidWorks utan server</h1>
+    <p class="lead">En gratis app med öppen källkod som ger SolidWorks-team utcheckning, versionshistorik och revisioner. Ett privat GitHub-repo fungerar som server, så små team som studentlag och startups slipper dyra PDM-system.</p>
+    <dl class="meta">
+      <div><dt>Roll</dt><dd>Eget projekt: produkt, krav och test</dd></div>
+      <div><dt>Period</dt><dd>Dec 2026 - pågående</dd></div>
+      <div><dt>Teknik</dt><dd>Electron, React, TypeScript, Git LFS</dd></div>
+      <div><dt>Status</dt><dd><span class="status-tag">Version 0.3.0</span></dd></div>
+    </dl>
+  </section>
+
+  <figure class="case-image dark wrap">
+    <img src="../../assets/minivault-banner.webp" alt="MiniVaults logga, ett valv med en kub, och texten: utcheckning, incheckning och versioner för SolidWorks med GitHub som lagring" width="1280" height="640">
+    <figcaption>Finns för Windows 10/11 (x64 och ARM64) och macOS på Apple silicon, på engelska och svenska.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="case-block">
+      <h2>Problem</h2>
+      <p>CAD-filer går inte att slå ihop som kod. Om två personer ändrar samma detalj försvinner den enas arbete. Riktiga PDM-system löser det med låsning och revisioner, men de är dyra och kräver en server och någon som sköter den.</p>
+      <p>Små team delar därför filer i OneDrive eller Dropbox och skriver över varandras ändringar.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Lösningen</h2>
+      <ul class="points">
+        <li><strong>Utcheckning och incheckning.</strong> En utcheckad fil låses på GitHub så att ingen annan kan ändra den. Vid incheckning laddas den nya versionen upp med en obligatorisk kommentar.</li>
+        <li><strong>Historik och revisioner.</strong> Varje incheckning blir en version att gå tillbaka till. Frisläppta ritningar får revisionsbokstäver (A, B, C …) och hoppar över I, O, Q, S, X och Z, som ritningsstandarder gör.</li>
+        <li><strong>Inget arbete får försvinna.</strong> Lokala ändringar skrivs aldrig över utan att fråga, och en säkerhetskopia görs först. Ett lås släpps först när uppladdningen har lyckats, och avbrutna incheckningar återupptas av sig själva.</li>
+        <li><strong>Ingen server att sköta.</strong> Lagringen är ett privat GitHub-repo med Git LFS. Git följer med i appen, så användarna behöver inte installera något annat.</li>
+        <li><strong>Struktur utan SolidWorks.</strong> Appen läser sammanställningsträd, förhandsbilder och stycklistor direkt ur SolidWorks-filerna, utan att SolidWorks är installerat. Den varnar när en ritning är inaktuell.</li>
+      </ul>
+    </section>
+
+    <section class="case-block">
+      <h2>Val och lösta problem</h2>
+      <div class="choices">
+        <div class="choice">
+          <h3>Lagringsutrymme</h3>
+          <strong>Komprimering mättes och valdes bort</strong>
+          <p>SolidWorks-filer är redan komprimerade, cirka 98 % av originalstorleken efter komprimering. I stället undviker appen onödiga uppladdningar och visar kostnaden före varje incheckning.</p>
+        </div>
+        <div class="choice">
+          <h3>Säkerhet</h3>
+          <strong>Minsta möjliga behörighet</strong>
+          <p>Första versionerna fick åtkomst till alla repon. Version 0.3.0 bytte till en GitHub App där användaren väljer vilka repon appen får använda.</p>
+        </div>
+        <div class="choice">
+          <h3>Uppdatering</h3>
+          <strong>Kan inte förstöra appen</strong>
+          <p>Nya versioner kontrolleras mot checksummor och byts in efter att appen stängts. Om något går fel återställs den gamla versionen.</p>
+        </div>
+        <div class="choice">
+          <h3>Installation</h3>
+          <strong>Inga adminrättigheter</strong>
+          <p>Windows-installationen sker per användare, så den fungerar på datorer där man inte är administratör.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-block">
+      <h2>Kvalitet</h2>
+      <p>52 automatiska tester körs på Windows x64, Windows ARM64 och macOS vid varje ändring. De simulerar bland annat två användare mot ett låtsas-GitHub, kör självuppdateringen på riktigt och installerar och avinstallerar Windows-versionen. En ny versionstagg bygger, testar och publicerar alla plattformar automatiskt.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Versioner</h2>
+      <ol class="steps">
+        <li><span class="when">0.1</span><p>Utcheckning, incheckning, historik, revisioner, inloggning med GitHub och appen på engelska och svenska.</p></li>
+        <li><span class="when">0.2</span><p>Strukturflik med sammanställningsträd, var-används och stycklista som CSV. Lagringsvy, teamhantering, skydd av frisläppta revisioner och en Windows-installation.</p></li>
+        <li><span class="when">0.3</span><p>Bytte till en GitHub App så att användaren väljer vilka repon appen får komma åt.</p></li>
+      </ol>
+    </section>
+
+    <section class="case-block">
+      <h2>Arbetssätt</h2>
+      <p>Jag byggde appen i korta cykler: krav först, sedan implementation, automatiska tester, manuell test i appen, dokumentation och en taggad version. Jag använde en AI-kodassistent (Claude Code) som parprogrammerare. Jag satte riktning, krav och prioriteringar och testade varje version.</p>
+    </section>
+
+    <aside class="callout">
+      <h2>Nästa steg</h2>
+      <p>Kodsignering, artikelnummer i stycklistan, ändringsärenden (ECR/ECO) och test med riktiga team.</p>
+    </aside>
+
+    <div class="case-end">
+      <a class="btn primary" href="https://github.com/Olsn-Dev/minivault" target="_blank" rel="noopener">Koden på GitHub</a>
+      <a class="btn" href="https://github.com/Olsn-Dev/minivault/releases" target="_blank" rel="noopener">Ladda ner</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <a href="../../">Tillbaka till startsidan</a>
+  <a href="../../en/projects/minivault/" hreflang="en" lang="en">In English</a>
+</footer>
+</body>
+</html>

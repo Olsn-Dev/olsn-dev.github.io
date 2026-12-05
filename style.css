@@ -339,6 +339,10 @@ body::after {
 }
 .fs-media, .mini-media { display: block; overflow: hidden; background: #b7b7b7; }
 .fs-media { border-right: var(--border); }
+.fs-rev { grid-template-columns: 1fr 1.35fr; margin-top: 16px; }
+.fs-rev .fs-media { order: 2; border-right: 0; border-left: var(--border); }
+.media-banner { background: #0d1b30; }
+.fs .media-banner img { object-fit: contain; }
 .mini-media { border-bottom: var(--border); }
 .fs-media img, .mini-media img {
   width: 100%; height: 100%;
@@ -477,6 +481,7 @@ body::after {
   .hero-main .mega { font-size: clamp(64px, 14vw, 150px); }
   .hero-art img { width: 100%; margin-left: 0; }
   .fs-media { border-right: 0; border-bottom: var(--border); }
+  .fs-rev .fs-media { order: -1; border-left: 0; }
   .hero-actions, .impact-links { justify-content: flex-start; }
   .skills, .courses { grid-template-columns: 1fr 1fr; }
   .course-now { margin-top: 0; }

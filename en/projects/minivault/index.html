@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniVault · Alexander Olsen</title>
+  <meta name="description" content="MiniVault is a free, open-source app that gives SolidWorks teams check-out, version history and revisions, with GitHub as storage.">
+  <meta property="og:title" content="MiniVault · Alexander Olsen">
+  <meta property="og:image" content="https://olsn-dev.github.io/assets/upright.jpg">
+  <link rel="alternate" hreflang="sv" href="https://olsn-dev.github.io/projekt/minivault/">
+  <link rel="alternate" hreflang="en" href="https://olsn-dev.github.io/en/projects/minivault/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23db4a2b'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'>AO</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#e4e2dd">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../../" aria-label="Alexander Olsen, home">Alexander<span>Olsen.</span></a>
+    <nav aria-label="Main menu">
+      <a class="hide-sm" href="../../#projekt">Projects</a>
+      <a href="../../../cv-alexander-olsen.pdf" download>CV</a>
+      <a class="lang" href="../../../projekt/minivault/" hreflang="sv" lang="sv" aria-label="Läs på svenska">SV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero wrap">
+    <a class="back" href="../../#projekt">← All projects</a>
+    <h1>MiniVault, serverless PDM for SolidWorks</h1>
+    <p class="lead">A free, open-source app that gives SolidWorks teams check-out, version history and revisions. A private GitHub repository acts as the server, so small teams such as student racing teams and startups can skip expensive PDM systems.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Own project: product, requirements and testing</dd></div>
+      <div><dt>Period</dt><dd>Dec 2026 - present</dd></div>
+      <div><dt>Tech</dt><dd>Electron, React, TypeScript, Git LFS</dd></div>
+      <div><dt>Status</dt><dd><span class="status-tag">Version 0.3.0</span></dd></div>
+    </dl>
+  </section>
+
+  <figure class="case-image dark wrap">
+    <img src="../../../assets/minivault-banner.webp" alt="The MiniVault logo, a vault with a cube, and the text: check-out, check-in and versions for SolidWorks with GitHub as storage" width="1280" height="640">
+    <figcaption>Available for Windows 10/11 (x64 and ARM64) and macOS on Apple silicon, in English and Swedish.</figcaption>
+  </figure>
+
+  <div class="case-body wrap">
+    <section class="case-block">
+      <h2>Problem</h2>
+      <p>CAD files can't be merged like code. If two people edit the same part, one person's work is lost. Real PDM systems solve this with locking and revisions, but they are expensive and need a server and someone to run it.</p>
+      <p>So small teams share files in OneDrive or Dropbox and overwrite each other's changes.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>The solution</h2>
+      <ul class="points">
+        <li><strong>Check-out and check-in.</strong> Checking out a file locks it on GitHub so nobody else can change it. Checking in uploads the new version with a required comment.</li>
+        <li><strong>History and revisions.</strong> Every check-in is a version you can go back to. Released drawings get revision letters (A, B, C …), skipping I, O, Q, S, X and Z as drawing standards do.</li>
+        <li><strong>No lost work.</strong> Local changes are never overwritten without asking, and a backup is made first. A lock is released only after the upload succeeded, and interrupted check-ins resume by themselves.</li>
+        <li><strong>No server to run.</strong> Storage is a private GitHub repository with Git LFS. Git ships inside the app, so users install nothing else.</li>
+        <li><strong>Structure without SolidWorks.</strong> The app reads assembly trees, preview images and bills of materials straight from SolidWorks files, without SolidWorks installed. It warns when a drawing is out of date.</li>
+      </ul>
+    </section>
+
+    <section class="case-block">
+      <h2>Decisions and problems solved</h2>
+      <div class="choices">
+        <div class="choice">
+          <h3>Storage</h3>
+          <strong>Compression measured and rejected</strong>
+          <p>SolidWorks files are already compressed, about 98 % of the original size after compression. Instead the app avoids unnecessary uploads and shows the cost before every check-in.</p>
+        </div>
+        <div class="choice">
+          <h3>Security</h3>
+          <strong>Least privilege</strong>
+          <p>The first versions could reach every repository. Version 0.3.0 switched to a GitHub App, where users choose which repositories the app may use.</p>
+        </div>
+        <div class="choice">
+          <h3>Updates</h3>
+          <strong>Can't brick the app</strong>
+          <p>New versions are verified against checksums and swapped in after the app quits. If anything fails, the old version is restored.</p>
+        </div>
+        <div class="choice">
+          <h3>Installation</h3>
+          <strong>No admin rights</strong>
+          <p>The Windows installer is per-user, so it works on computers where you are not an administrator.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-block">
+      <h2>Quality</h2>
+      <p>52 automated tests run on Windows x64, Windows ARM64 and macOS on every change. Among other things they simulate two users against a fake GitHub, run the self-update for real, and install and uninstall the Windows build. A new version tag builds, tests and publishes every platform automatically.</p>
+    </section>
+
+    <section class="case-block">
+      <h2>Releases</h2>
+      <ol class="steps">
+        <li><span class="when">0.1</span><p>Check-out, check-in, history, revisions, GitHub sign-in and the app in English and Swedish.</p></li>
+        <li><span class="when">0.2</span><p>Structure tab with assembly trees, where-used and a CSV bill of materials. Storage view, team management, protection of released revisions and a Windows installer.</p></li>
+        <li><span class="when">0.3</span><p>Switched to a GitHub App so users choose which repositories the app can access.</p></li>
+      </ol>
+    </section>
+
+    <section class="case-block">
+      <h2>How I worked</h2>
+      <p>I built the app in short cycles: requirements first, then implementation, automated tests, hands-on testing in the app, documentation and a tagged release. I used an AI coding assistant (Claude Code) as a pair programmer. I set the direction, requirements and priorities, and tested every release.</p>
+    </section>
+
+    <aside class="callout">
+      <h2>Next steps</h2>
+      <p>Code signing, part numbers in the bill of materials, change requests (ECR/ECO) and testing with real teams.</p>
+    </aside>
+
+    <div class="case-end">
+      <a class="btn primary" href="https://github.com/Olsn-Dev/minivault" target="_blank" rel="noopener">Code on GitHub</a>
+      <a class="btn" href="https://github.com/Olsn-Dev/minivault/releases" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <a href="../../">Back to the start page</a>
+  <a href="../../../projekt/minivault/" hreflang="sv" lang="sv">På svenska</a>
+</footer>
+</body>
+</html>
