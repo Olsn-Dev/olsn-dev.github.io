@@ -442,6 +442,11 @@ body::after {
   aspect-ratio: 16 / 8; object-fit: cover; background: #b7b7b7;
 }
 .case-image.dark img { object-fit: contain; background: #111; padding: 32px; aspect-ratio: auto; }
+.case-image.dark.light img { background: transparent; border: 0; padding: 0; }
+.drawing { margin: 28px 0 0; }
+.drawing img { display: block; width: 100%; height: auto; border: var(--border); border-radius: var(--radius-lg); background: #fff; }
+.drawing figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; }
+.drawing-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .case-image figcaption { font-size: 14px; color: var(--dim); margin-top: 14px; }
 .case-body { max-width: 800px; padding-top: 24px; }
 .case-block { padding-top: 72px; }
@@ -513,6 +518,7 @@ body::after {
   .impact { padding-top: 112px; }
   .impact-row p { font-size: 18px; }
   .choices { grid-template-columns: 1fr; }
+  .drawing-pair { grid-template-columns: 1fr; }
   .steps li { grid-template-columns: 1fr; gap: 2px; }
   .callout { padding: 26px 22px; }
   .case-image img { aspect-ratio: 16 / 10; }
